@@ -6,3 +6,4 @@ demo/dist
 coverage
 *.log
 .vite
+next-publish.md

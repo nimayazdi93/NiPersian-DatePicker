@@ -31,6 +31,10 @@ export interface DatePickerLabels {
   placeholder: string;
   /** Accessible name for the calendar dialog. */
   calendarDialog: string;
+  /** Screen-reader hint for fields marked as required. */
+  required: string;
+  /** Screen-reader hint for read-only fields. */
+  readOnly: string;
   /** Prefix for the alternate Gregorian date preview. */
   gregorianEquivalent: string;
   /** Prefix for the alternate Persian date preview. */

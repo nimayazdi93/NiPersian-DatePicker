@@ -114,6 +114,7 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
   const errorId = `ndp-error-${reactId}`;
   const labelId = `ndp-label-${reactId}`;
   const valueId = `ndp-value-${reactId}`;
+  const hintId = `ndp-hint-${reactId}`;
 
   /* ------------------------------------------------------------------ */
   /* Controlled / uncontrolled state                                     */
@@ -619,7 +620,10 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
         }
       : undefined;
 
-  const describedBy = [ariaDescribedBy, error ? errorId : null].filter(Boolean).join(" ") || undefined;
+  const describedBy =
+    [ariaDescribedBy, error ? errorId : null, required || readOnly ? hintId : null]
+      .filter(Boolean)
+      .join(" ") || undefined;
   const triggerLabelledBy =
     ariaLabelledBy ?? (!ariaLabel && label ? `${labelId} ${valueId}` : undefined);
 
@@ -879,6 +883,14 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
         </label>
       )}
 
+      {(required || readOnly) && (
+        <span className="ndp-sr-only" id={hintId}>
+          {[required ? t.required : null, readOnly ? t.readOnly : null]
+            .filter(Boolean)
+            .join(" ")}
+        </span>
+      )}
+
       <div className={cn("ndp-trigger-wrap", showClearButton && selectedDate && "ndp-trigger-wrap--clearable")}>
         <button
           ref={triggerRef}
@@ -896,8 +908,6 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
           aria-expanded={isOpen}
           aria-controls={isOpen ? panelId : undefined}
           aria-invalid={error ? true : undefined}
-          aria-required={required || undefined}
-          aria-readonly={readOnly || undefined}
           aria-describedby={describedBy}
           aria-label={ariaLabel}
           aria-labelledby={triggerLabelledBy}

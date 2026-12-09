@@ -6,10 +6,11 @@
 .ndp {
   --ndp-font-family: inherit;
   --ndp-color-text: #2f2f33;
-  --ndp-color-muted: #8b8b93;
+  --ndp-color-muted: #6f6f77;
   --ndp-color-primary: #0fb27b;
+  --ndp-color-primary-strong: #0a6b4d;
   --ndp-color-primary-soft: rgba(15, 178, 123, 0.1);
-  --ndp-color-danger: #ef4444;
+  --ndp-color-danger: #dc2626;
   --ndp-color-link: #6449fa;
   --ndp-color-border: #dfe2e8;
   --ndp-color-border-strong: #c9ced8;
@@ -69,6 +70,18 @@
 .ndp-required {
   margin-inline-start: 2px;
   color: var(--ndp-color-danger);
+}
+
+.ndp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .ndp-trigger-wrap {
@@ -374,7 +387,7 @@
 .ndp-quick-cell--current {
   border-color: var(--ndp-color-primary);
   background: var(--ndp-color-primary-soft);
-  color: var(--ndp-color-primary);
+  color: var(--ndp-color-primary-strong);
   font-weight: 700;
 }
 
@@ -405,13 +418,14 @@
 }
 
 .ndp-year-cell--current {
-  background: var(--ndp-color-primary);
-  color: #ffffff;
+  background: var(--ndp-color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--ndp-color-primary);
+  color: var(--ndp-color-primary-strong);
   font-weight: 700;
 }
 
 .ndp-year-cell--current:hover {
-  background: var(--ndp-color-primary);
+  background: var(--ndp-color-primary-soft);
 }
 
 .ndp-back {
@@ -478,13 +492,13 @@
 .ndp-day--outside {
   border-color: transparent;
   background: transparent;
-  color: var(--ndp-color-muted);
-  opacity: 0.4;
+  color: #74747c;
+  font-weight: 400;
 }
 
 .ndp-day--outside:hover:not(:disabled) {
   background: transparent;
-  opacity: 0.8;
+  color: var(--ndp-color-text);
 }
 
 .ndp-day--disabled {
@@ -506,7 +520,7 @@
 .ndp-day--selected {
   border-color: var(--ndp-color-primary);
   background: var(--ndp-color-primary-soft);
-  color: var(--ndp-color-primary);
+  color: var(--ndp-color-primary-strong);
   font-weight: 700;
 }
 

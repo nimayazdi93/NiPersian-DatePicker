@@ -64,6 +64,8 @@ export const FA_LABELS: DatePickerLabels = {
   clearDate: "پاک کردن تاریخ",
   placeholder: "انتخاب تاریخ...",
   calendarDialog: "تقویم انتخاب تاریخ",
+  required: "الزامی",
+  readOnly: "فقط خواندنی",
   gregorianEquivalent: "معادل میلادی",
   persianEquivalent: "معادل شمسی",
 };
@@ -81,6 +83,8 @@ export const EN_LABELS: DatePickerLabels = {
   clearDate: "Clear date",
   placeholder: "Select a date...",
   calendarDialog: "Date picker calendar",
+  required: "Required",
+  readOnly: "Read-only",
   gregorianEquivalent: "Gregorian",
   persianEquivalent: "Persian",
 };

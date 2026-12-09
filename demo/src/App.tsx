@@ -298,9 +298,11 @@ const API_GROUPS: Array<{ title: string; rows: ApiRow[] }> = [
 
 const THEME_VARIABLES = [
   ["--ndp-color-primary", "#0fb27b"],
+  ["--ndp-color-primary-strong", "#0a6b4d"],
   ["--ndp-color-primary-soft", "rgba(15, 178, 123, 0.1)"],
   ["--ndp-color-text", "#2f2f33"],
-  ["--ndp-color-muted", "#8b8b93"],
+  ["--ndp-color-muted", "#6f6f77"],
+  ["--ndp-color-danger", "#dc2626"],
   ["--ndp-color-border", "#dfe2e8"],
   ["--ndp-radius", "12px"],
   ["--ndp-shadow", "0 12px 32px rgba(15, 23, 42, 0.14)"],
@@ -428,6 +430,7 @@ export default function App() {
               </div>
             </div>
 
+            <h2 className="ndp-sr-only">ویژگی‌ها</h2>
             <div className="feature-grid">
               <div className="feature">
                 <h3>دو تقویم، یک کامپوننت</h3>
@@ -481,15 +484,15 @@ export default function App() {
               >
                 <div className="install-grid">
                   <div>
-                    <h4 className="mini-title">۱. نصب پکیج</h4>
+                    <h3 className="mini-title">۱. نصب پکیج</h3>
                     <CodeBlock code={INSTALL_CODE} label="bash" />
                   </div>
                   <div>
-                    <h4 className="mini-title">۲. وابستگی‌های peer</h4>
+                    <h3 className="mini-title">۲. وابستگی‌های peer</h3>
                     <CodeBlock code={PEERS_CODE} label="bash" />
                   </div>
                   <div>
-                    <h4 className="mini-title">۳. استایل</h4>
+                    <h3 className="mini-title">۳. استایل</h3>
                     <CodeBlock code={STYLE_CODE} label="ts" />
                   </div>
                 </div>
@@ -599,6 +602,71 @@ export default function App() {
                     <details className="example-code">
                       <summary>کد این مثال</summary>
                       <CodeBlock code={MODE_CODE} />
+                    </details>
+                  </ExampleCard>
+
+                  <ExampleCard title="تقویم فقط خورشیدی" description="mode → persian">
+                    <div className="example-body">
+                      <PersianDatePicker
+                        label="تاریخ تولد"
+                        mode="persian"
+                        defaultValue="1993-10-27"
+                        onChange={setBounded}
+                      />
+                    </div>
+                    <Output>onChange → {bounded ?? "null"}</Output>
+                    <details className="example-code">
+                      <summary>کد این مثال</summary>
+                      <CodeBlock code={`<PersianDatePicker
+  label="تاریخ تولد"
+  mode="persian"
+  defaultValue="1993-10-27"
+/>`} />
+                    </details>
+                  </ExampleCard>
+
+                  <ExampleCard title="تقویم فقط میلادی" description="mode → gregorian">
+                    <div className="example-body">
+                      <PersianDatePicker
+                        label="Date"
+                        mode="gregorian"
+                        defaultValue="2024-03-20"
+                        onChange={setBounded}
+                      />
+                    </div>
+                    <Output>onChange → {bounded ?? "null"}</Output>
+                    <details className="example-code">
+                      <summary>کد این مثال</summary>
+                      <CodeBlock code={`<PersianDatePicker
+  label="Date"
+  mode="gregorian"
+  defaultValue="2024-03-20"
+/>`} />
+                    </details>
+                  </ExampleCard>
+
+                  <ExampleCard title="تقویم دو حالت (شمسی/میلادی)" description="allowModeSwitch={true}">
+                    <div className="example-body">
+                      <PersianDatePicker
+                        label="تاریخ"
+                        defaultMode="persian"
+                        allowModeSwitch={true}
+                        onModeChange={setMode}
+                        value={bounded}
+                        onChange={setBounded}
+                      />
+                    </div>
+                    <Output>onChange → {bounded ?? "null"}</Output>
+                    <details className="example-code">
+                      <summary>کد این مثال</summary>
+                      <CodeBlock code={`<PersianDatePicker
+  label="Date"
+  defaultMode="persian"
+  allowModeSwitch={true}
+  onModeChange={setMode}
+  value={date}
+  onChange={setDate}
+/>`} />
                     </details>
                   </ExampleCard>
 
@@ -714,11 +782,11 @@ export default function App() {
 
                 <div className="split split--tight">
                   <div>
-                    <h4 className="mini-title">فرمت نمایش سفارشی</h4>
+                    <h3 className="mini-title">فرمت نمایش سفارشی</h3>
                     <CodeBlock code={FORMAT_CODE} />
                   </div>
                   <div>
-                    <h4 className="mini-title">استفاده در فرم</h4>
+                    <h3 className="mini-title">استفاده در فرم</h3>
                     <CodeBlock code={FORM_CODE} />
                   </div>
                 </div>
