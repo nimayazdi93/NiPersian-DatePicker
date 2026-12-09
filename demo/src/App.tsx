@@ -611,6 +611,7 @@ export default function App() {
                         label="تاریخ تولد"
                         mode="persian"
                         defaultValue="1993-10-27"
+                        allowModeSwitch={false}
                         onChange={setBounded}
                       />
                     </div>
@@ -621,6 +622,7 @@ export default function App() {
   label="تاریخ تولد"
   mode="persian"
   defaultValue="1993-10-27"
+  allowModeSwitch={false}
 />`} />
                     </details>
                   </ExampleCard>
@@ -631,6 +633,7 @@ export default function App() {
                         label="Date"
                         mode="gregorian"
                         defaultValue="2024-03-20"
+                        allowModeSwitch={false}
                         onChange={setBounded}
                       />
                     </div>
@@ -641,6 +644,7 @@ export default function App() {
   label="Date"
   mode="gregorian"
   defaultValue="2024-03-20"
+  allowModeSwitch={false}
 />`} />
                     </details>
                   </ExampleCard>
