@@ -1,6 +1,6 @@
 {
   "name": "nipersian-datepicker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A lightweight, accessible React date picker with Persian (Jalali/Shamsi) and Gregorian calendars.",
   "keywords": [
     "react",
