@@ -2,6 +2,8 @@
 
 A lightweight, accessible date picker for React with **Persian (Jalali / Shamsi)** and **Gregorian** calendars.
 
+**[Live demo →](https://nimayazdi93.github.io/NiPersian-DatePicker/)**
+
 - Dual calendar with an optional inline switcher
 - RTL-first layout with logical CSS (works in both directions)
 - Self-contained CSS (no Tailwind required), themeable with CSS variables
