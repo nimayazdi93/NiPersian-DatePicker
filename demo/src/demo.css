@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  font-family:
+    Vazirmatn,
+    "Segoe UI",
+    Tahoma,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #24242a;
+  background: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.demo-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.demo-header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+.demo-header p {
+  margin: 0 0 32px;
+  color: #6b6b76;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.demo-card {
+  padding: 20px;
+  border: 1px solid #e4e6ee;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(23, 25, 40, 0.05);
+}
+
+.demo-card header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.demo-card header p {
+  margin: 6px 0 0;
+  color: #7a7a86;
+  font-size: 12px;
+  direction: ltr;
+  text-align: start;
+}
+
+.demo-card-body {
+  min-height: 76px;
+  margin-top: 18px;
+}
+
+.demo-theme .ndp {
+  --ndp-color-primary: #7c3aed;
+  --ndp-color-primary-soft: rgba(124, 58, 237, 0.1);
+  --ndp-color-link: #db2777;
+  --ndp-color-danger: #e11d48;
+  --ndp-radius: 16px;
+  --ndp-radius-sm: 12px;
+  --ndp-day-size: 38px;
+  --ndp-shadow: 0 16px 40px rgba(76, 29, 149, 0.18);
+}
+
+.demo-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.demo-form > .ndp {
+  flex: 1 1 220px;
+}
+
+.demo-form button {
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #24242a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-form button:hover {
+  background: #3a3a44;
+}
