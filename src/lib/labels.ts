@@ -52,22 +52,22 @@ export const WEEKDAYS: Record<Locale, string[]> = {
 };
 
 export const FA_LABELS: DatePickerLabels = {
-  persianTab: "شمسی (خورشیدی)",
-  gregorianTab: "میلادی (Gregorian)",
+  persianTab: "فارسی",
+  gregorianTab: "میلادی",
   previousMonth: "ماه قبل",
   nextMonth: "ماه بعد",
   selectMonth: "انتخاب ماه:",
   selectYear: "انتخاب سال:",
-  backToCalendar: "بازگشت به تقویم",
+  backToCalendar: "بازگشت به گاه‌شمار",
   today: "امروز",
   clear: "پاک کردن",
   clearDate: "پاک کردن تاریخ",
   placeholder: "انتخاب تاریخ...",
-  calendarDialog: "تقویم انتخاب تاریخ",
+  calendarDialog: "گاه‌شمار انتخاب تاریخ",
   required: "الزامی",
   readOnly: "فقط خواندنی",
   gregorianEquivalent: "معادل میلادی",
-  persianEquivalent: "معادل شمسی",
+  persianEquivalent: "معادل فارسی",
 };
 
 export const EN_LABELS: DatePickerLabels = {

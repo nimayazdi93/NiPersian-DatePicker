@@ -106,7 +106,7 @@ describe("PersianDatePicker options", () => {
     render(<PersianDatePicker defaultOpen defaultValue={VALUE} />);
     const user = userEvent.setup();
 
-    await user.click(screen.getByRole("button", { name: "میلادی (Gregorian)" }));
+    await user.click(screen.getByRole("button", { name: "میلادی" }));
 
     expect(screen.getByText("March 2024")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "1 March 2024" })).toBeInTheDocument();
@@ -119,7 +119,36 @@ describe("PersianDatePicker options", () => {
 
   it("hides the mode switcher when disabled", () => {
     render(<PersianDatePicker defaultOpen defaultValue={VALUE} allowModeSwitch={false} />);
-    expect(screen.queryByRole("button", { name: "میلادی (Gregorian)" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "میلادی" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the mode tabs in a fixed order when switching calendars", async () => {
+    render(<PersianDatePicker defaultOpen defaultValue={VALUE} />);
+    const user = userEvent.setup();
+
+    const modesBefore = document.querySelector<HTMLElement>(".ndp-modes");
+    expect(modesBefore).toHaveAttribute("dir", "rtl");
+    expect(modesBefore?.children[0]).toHaveTextContent("فارسی");
+
+    await user.click(screen.getByRole("button", { name: "میلادی" }));
+
+    const modesAfter = document.querySelector<HTMLElement>(".ndp-modes");
+    expect(modesAfter).toHaveAttribute("dir", "rtl");
+    expect(modesAfter?.children[0]).toHaveTextContent("Persian");
+    expect(modesAfter?.children[1]).toHaveTextContent("Gregorian");
+  });
+
+  it("localizes the footer to English in Gregorian mode", async () => {
+    render(<PersianDatePicker defaultOpen defaultValue={VALUE} />);
+    const user = userEvent.setup();
+
+    expect(screen.getByRole("button", { name: "امروز" })).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "میلادی" }));
+
+    expect(screen.getByRole("button", { name: "Today" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "امروز" })).not.toBeInTheDocument();
   });
 
   it("is localized to English", () => {
@@ -137,7 +166,7 @@ describe("PersianDatePicker options", () => {
     render(<PersianDatePicker inline defaultValue={VALUE} onChange={onChange} />);
     const user = userEvent.setup();
 
-    expect(screen.getByRole("group", { name: "تقویم انتخاب تاریخ" })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "گاه‌شمار انتخاب تاریخ" })).toBeInTheDocument();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "۱۵ فروردین ۱۴۰۳" }));
@@ -186,6 +215,7 @@ describe("PersianDatePicker accessibility", () => {
   it("navigates with the keyboard and selects with Enter", async () => {
     const onChange = vi.fn();
     render(<PersianDatePicker defaultValue={VALUE} onChange={onChange} />);
+    const trigger = screen.getByRole("button", { name: "۱۴۰۳/۰۱/۰۱" });
     await openPicker();
 
     const firstDay = await screen.findByRole("button", { name: "۱ فروردین ۱۴۰۳" });
@@ -197,6 +227,21 @@ describe("PersianDatePicker accessibility", () => {
 
     fireEvent.keyDown(document.activeElement as Element, { key: "Enter" });
     expect(onChange.mock.calls[0][0]).toBe("2024-03-21");
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  it("moves focus with the keyboard in inline mode", async () => {
+    render(<PersianDatePicker inline defaultValue={VALUE} />);
+
+    const firstDay = screen.getByRole("button", { name: "۱۵ فروردین ۱۴۰۳" });
+    fireEvent.focus(firstDay);
+    await waitFor(() => expect(firstDay).toHaveAttribute("tabindex", "0"));
+
+    fireEvent.keyDown(firstDay, { key: "ArrowLeft" });
+
+    const nextDay = await screen.findByRole("button", { name: "۱۶ فروردین ۱۴۰۳" });
+    await waitFor(() => expect(nextDay).toHaveFocus());
   });
 
   it("moves to the previous/next month with PageUp/PageDown", async () => {

@@ -1,18 +1,18 @@
 # nipersian-datepicker
 
-یک دیت‌پیکر سبک و دسترس‌پذیر برای React با تقویم **شمسی (جلالی)** و **میلادی**.
+یک انتخاب‌گر تاریخ سبک و دسترس‌پذیر برای React با گاه‌شمار **فارسی (هجری خورشیدی)** و **میلادی**.
 
 **[دموی زنده ←](https://nimayazdi93.github.io/NiPersian-DatePicker/)**
 
-- دو تقویم با امکان جابه‌جایی
+- دو گاه‌شمار با امکان جابه‌جایی
 - راست‌به‌چپ با CSS منطقی (سازگار با هر دو جهت)
-- استایل مستقل؛ بدون نیاز به Tailwind و قابل تم‌دهی با CSS Variables
+- ظاهر مستقل؛ بدون نیاز به Tailwind و قابل تم‌دهی با CSS Variables
 - حالت کنترل‌شده و کنترل‌نشده
 - پرش سریع ماه/سال، حداقل و حداکثر تاریخ، غیرفعال‌کردن روزهای دلخواه
 - متن‌ها و ارقام فارسی/انگلیسی (`fa` / `en`)
-- ناوبری با کیبورد و مارک‌آپ سازگار با screen reader
+- ناوبری با کیبورد و مارک‌آپ سازگار با صفحه‌خوان
 - نوشته‌شده با TypeScript و خروجی ESM + CJS + type definitions
-- بدون دردسر timezone: تاریخ‌های `YYYY-MM-DD` به‌صورت تاریخ محلی پارس می‌شوند
+- بدون دردسر منطقه زمانی: تاریخ‌های `YYYY-MM-DD` به‌صورت تاریخ محلی پارس می‌شوند
 
 > English: [README.md](./README.md)
 
@@ -28,9 +28,9 @@ npm install nipersian-datepicker
 npm install react react-dom iconsax-reactjs
 ```
 
-حداقل نسخه React، ۱۸ است. `iconsax-reactjs` برای آیکون‌ها استفاده می‌شود و داخل باندل قرار نمی‌گیرد.
+حداقل نسخه React، ۱۸ است. `iconsax-reactjs` برای نمادها استفاده می‌شود و در بستهٔ نهایی قرار نمی‌گیرد.
 
-## استایل
+## ظاهر
 
 یک بار فایل CSS را import کنید:
 
@@ -95,7 +95,7 @@ export default function Example() {
 
 ## مقدار (value) و خروجی
 
-| پراپ | نوع | توضیح |
+| prop | نوع | توضیح |
 | --- | --- | --- |
 | `value` | `string \| Date \| null` | مقدار کنترل‌شده؛ رشته باید `YYYY-MM-DD` میلادی باشد. |
 | `defaultValue` | `string \| Date \| null` | مقدار اولیه در حالت کنترل‌نشده. |
@@ -105,11 +105,11 @@ export default function Example() {
 - `Date` برگشتی در **نیمه‌شب محلی** است.
 - رشته‌های `YYYY-MM-DD` دستی پارس می‌شوند تا باگ یک‌روزه‌ی UTC پیش نیاید.
 - با `outputFormat="jalali"` خروجی `YYYY/MM/DD` با ارقام لاتین است، مثل `1403/01/01`.
-- با `format` می‌توانید متن نمایش‌داده‌شده روی trigger را کامل سفارشی کنید.
+- با `format` می‌توانید متن نمایش‌داده‌شده روی دکمهٔ فیلد را کامل سفارشی کنید.
 
 ## نمونه‌ها
 
-### تقویم اینلاین
+### گاه‌شمار inline
 
 ```tsx
 <PersianDatePicker inline value={date} onChange={setDate} />
@@ -176,55 +176,55 @@ const [mode, setMode] = useState<"persian" | "gregorian">("persian");
 
 یک input مخفی با مقدار انتخاب‌شده (بر اساس `outputFormat`) همراه فرم ارسال می‌شود.
 
-## پراپ‌ها
+## props
 
-| پراپ | نوع | پیش‌فرض | توضیح |
+| prop | نوع | پیش‌فرض | توضیح |
 | --- | --- | --- | --- |
 | `value` | `string \| Date \| null` | – | مقدار کنترل‌شده. |
 | `defaultValue` | `string \| Date \| null` | – | مقدار اولیه کنترل‌نشده. |
 | `onChange` | `(value, date) => void` | – | کال‌بک انتخاب. |
-| `mode` | `"persian" \| "gregorian"` | – | حالت تقویم کنترل‌شده. |
+| `mode` | `"persian" \| "gregorian"` | – | حالت گاه‌شمار کنترل‌شده. |
 | `defaultMode` | `"persian" \| "gregorian"` | `"persian"` | حالت اولیه. |
-| `onModeChange` | `(mode) => void` | – | تغییر تقویم. |
-| `allowModeSwitch` | `boolean` | `true` | نمایش سوییچ تقویم. |
+| `onModeChange` | `(mode) => void` | – | تغییر گاه‌شمار. |
+| `allowModeSwitch` | `boolean` | `true` | نمایش کلید تغییر گاه‌شمار. |
 | `label` | `string` | – | برچسب بالای فیلد. |
 | `placeholder` | `string` | متن زبان | متن جای‌خالی. |
-| `error` | `string` | – | پیام خطا و استایل خطا. |
+| `error` | `string` | – | پیام خطا و ظاهر خطا. |
 | `disabled` | `boolean` | `false` | غیرفعال‌کردن فیلد. |
 | `readOnly` | `boolean` | `false` | جلوگیری از تغییر مقدار. |
 | `required` | `boolean` | `false` | علامت‌گذاری الزامی. |
 | `minDate` | `Date \| string` | – | کمترین تاریخ قابل انتخاب. |
 | `maxDate` | `Date \| string` | – | بیشترین تاریخ قابل انتخاب. |
 | `disabledDates` | `(Date \| string)[] \| (date) => boolean` | – | روزهای غیرفعال. |
-| `inline` | `boolean` | `false` | نمایش تقویم بدون trigger. |
+| `inline` | `boolean` | `false` | نمایش گاه‌شمار بدون دکمهٔ فیلد. |
 | `className` | `string` | – | کلاس عنصر بیرونی. |
-| `style` | `CSSProperties` | – | استایل inline عنصر بیرونی. |
-| `id` | `string` | خودکار | `id` دکمه trigger. |
+| `style` | `CSSProperties` | – | style به‌صورت inline روی عنصر بیرونی. |
+| `id` | `string` | خودکار | `id` دکمهٔ فیلد. |
 | `name` | `string` | – | input مخفی برای فرم. |
 | `locale` | `"fa" \| "en"` | `"fa"` | زبان و ارقام. |
 | `labels` | `Partial<DatePickerLabels>` | – | بازنویسی متن‌ها. |
 | `weekStartsOn` | `0..6` | `6` / `0` | اولین روز هفته (شنبه/یکشنبه). |
-| `outputFormat` | `"iso" \| "jalali"` | `"iso"` | فرمت مقدار خروجی. |
-| `format` | `(date, mode) => string` | – | فرمت‌دهی نمایش trigger. |
-| `showAlternate` | `boolean` | `true` | نمایش معادل تقویم دیگر. |
+| `outputFormat` | `"iso" \| "jalali"` | `"iso"` | قالب مقدار خروجی. |
+| `format` | `(date, mode) => string` | – | قالب‌بندی نمایش دکمهٔ فیلد. |
+| `showAlternate` | `boolean` | `true` | نمایش معادل گاه‌شمار دیگر. |
 | `showTodayButton` | `boolean` | `true` | دکمه «امروز». |
 | `showClearButton` | `boolean` | `true` | دکمه پاک‌کردن. |
 | `closeOnSelect` | `boolean` | `true` | بستن بعد از انتخاب روز. |
-| `open` | `boolean` | – | وضعیت کنترل‌شده پاپ‌اور. |
-| `defaultOpen` | `boolean` | `false` | وضعیت اولیه پاپ‌اور. |
-| `onOpenChange` | `(open) => void` | – | تغییر وضعیت پاپ‌اور. |
+| `open` | `boolean` | – | وضعیت کنترل‌شدهٔ popover. |
+| `defaultOpen` | `boolean` | `false` | وضعیت اولیهٔ popover. |
+| `onOpenChange` | `(open) => void` | – | تغییر وضعیت popover. |
 | `onMonthChange` | `(viewDate, mode) => void` | – | تغییر ماه نمایش‌داده‌شده. |
-| `portal` | `boolean` | `true` | رندر پاپ‌اور در portal. |
+| `portal` | `boolean` | `true` | رندر popover در portal. |
 | `placement` | `"bottom-start" \| "bottom-end" \| "top-start" \| "top-end"` | `"bottom-start"` | جای‌گذاری (با flip خودکار). |
-| `zIndex` | `number` | `50` | z-index پاپ‌اور. |
+| `zIndex` | `number` | `50` | z-index popover. |
 | `dir` | `"rtl" \| "ltr" \| "auto"` | بر اساس حالت | جهت متن. |
-| `aria-label` | `string` | – | نام دسترس‌پذیر trigger. |
+| `aria-label` | `string` | – | نام دسترس‌پذیر دکمهٔ فیلد. |
 | `aria-labelledby` | `string` | – | id برچسب بیرونی. |
 | `aria-describedby` | `string` | – | id متن راهنمای بیرونی. |
 
 ### متن‌ها (labels)
 
-تمام متن‌ها با پراپ `labels` قابل تغییرند:
+تمام متن‌ها با prop `labels` قابل تغییرند:
 
 `persianTab`، `gregorianTab`، `previousMonth`، `nextMonth`، `selectMonth`، `selectYear`، `backToCalendar`، `today`، `clear`، `clearDate`، `placeholder`، `calendarDialog`، `gregorianEquivalent`، `persianEquivalent`.
 
@@ -294,27 +294,27 @@ import type {
 }
 ```
 
-چون پاپ‌اور به‌صورت پیش‌فرض در portal رندر می‌شود، متغیرهایی که روی یک wrapper تعریف کنید به پنل نمی‌رسند. متغیرها را سراسری روی `.ndp` تعریف کنید یا از `portal={false}` استفاده کنید.
+چون popover به‌صورت پیش‌فرض در portal رندر می‌شود، متغیرهایی که روی یک wrapper تعریف کنید به پنل نمی‌رسند. متغیرها را سراسری روی `.ndp` تعریف کنید یا از `portal={false}` استفاده کنید.
 
 ## RTL، ارقام و شروع هفته
 
-- تقویم شمسی راست‌به‌چپ و تقویم میلادی چپ‌به‌راست است؛ با `dir` می‌توانید تغییر دهید.
-- ارقام از `locale` پیروی می‌کنند: فارسی برای `locale="fa"` در تقویم شمسی و لاتین در بقیه موارد.
-- شروع هفته به‌صورت پیش‌فرض شنبه (`6`) برای شمسی و یکشنبه (`0`) برای میلادی است.
-- آخر هفته در شمسی جمعه و در میلادی یکشنبه است.
+- گاه‌شمار فارسی راست‌به‌چپ و گاه‌شمار میلادی چپ‌به‌راست است؛ با `dir` می‌توانید تغییر دهید.
+- ارقام از `locale` پیروی می‌کنند: فارسی برای `locale="fa"` در گاه‌شمار فارسی و لاتین در بقیه موارد.
+- شروع هفته به‌صورت پیش‌فرض شنبه (`6`) برای فارسی و یکشنبه (`0`) برای میلادی است.
+- آخر هفته در گاه‌شمار فارسی جمعه و در میلادی یکشنبه است.
 
 ## دسترس‌پذیری
 
-- trigger یک `<button>` واقعی با `aria-haspopup`، `aria-expanded` و `aria-controls` است.
-- پاپ‌اور یک `dialog` برچسب‌دار است و هر روز `aria-label` کامل تاریخ دارد.
-- با باز شدن تقویم فوکوس وارد گرید می‌شود و با `Escape` به trigger برمی‌گردد.
+- دکمهٔ فیلد یک `<button>` واقعی با `aria-haspopup`، `aria-expanded` و `aria-controls` است.
+- popover یک `dialog` برچسب‌دار است و هر روز `aria-label` کامل تاریخ دارد.
+- با باز شدن گاه‌شمار تمرکز وارد گرید می‌شود و با `Escape` به دکمهٔ فیلد برمی‌گردد.
 - کیبورد:
-  - `←` / `→` — روز قبل / بعد (جهت‌آگاه)
+  - `←` / `→` — روز قبل / بعد (بر اساس جهت صفحه)
   - `↑` / `↓` — هفته قبل / بعد
   - `Home` / `End` — اول / آخر هفته
   - `PageUp` / `PageDown` — ماه قبل / بعد
-  - `Enter` / `Space` — انتخاب روز فوکوس‌شده
-  - `Escape` — بستن و بازگشت فوکوس
+  - `Enter` / `Space` — انتخاب روز دارای تمرکز
+  - `Escape` — بستن و بازگشت تمرکز
 - `prefers-reduced-motion` رعایت می‌شود.
 
 ## توسعه

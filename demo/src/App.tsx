@@ -238,20 +238,20 @@ const API_GROUPS: Array<{ title: string; rows: ApiRow[] }> = [
     ],
   },
   {
-    title: "تقویم",
+    title: "گاه‌شمار",
     rows: [
-      { name: "mode", type: '"persian" | "gregorian"', description: "حالت کنترل‌شده تقویم." },
-      { name: "defaultMode", type: '"persian" | "gregorian"', defaultValue: '"persian"', description: "حالت اولیه تقویم." },
-      { name: "onModeChange", type: "(mode) => void", description: "هنگام جابه‌جایی بین شمسی و میلادی." },
-      { name: "allowModeSwitch", type: "boolean", defaultValue: "true", description: "نمایش سوییچ تقویم." },
+      { name: "mode", type: '"persian" | "gregorian"', description: "حالت کنترل‌شدهٔ گاه‌شمار." },
+      { name: "defaultMode", type: '"persian" | "gregorian"', defaultValue: '"persian"', description: "حالت اولیهٔ گاه‌شمار." },
+      { name: "onModeChange", type: "(mode) => void", description: "هنگام جابه‌جایی بین فارسی و میلادی." },
+      { name: "allowModeSwitch", type: "boolean", defaultValue: "true", description: "نمایش کلید تغییر گاه‌شمار." },
       { name: "minDate", type: "Date | string", description: "کمترین تاریخ قابل انتخاب." },
       { name: "maxDate", type: "Date | string", description: "بیشترین تاریخ قابل انتخاب." },
       { name: "disabledDates", type: "(Date | string)[] | (date) => boolean", description: "روزهای غیرفعال؛ آرایه یا تابع." },
-      { name: "weekStartsOn", type: "0 | 1 | ... | 6", defaultValue: "6 / 0", description: "اولین روز هفته؛ شنبه برای شمسی و یکشنبه برای میلادی." },
+      { name: "weekStartsOn", type: "0 | 1 | ... | 6", defaultValue: "6 / 0", description: "اولین روز هفته؛ شنبه برای گاه‌شمار فارسی و یکشنبه برای میلادی." },
       { name: "locale", type: '"fa" | "en"', defaultValue: '"fa"', description: "زبان رابط و سبک ارقام." },
       { name: "labels", type: "Partial<DatePickerLabels>", description: "بازنویسی تمام متن‌های داخلی." },
-      { name: "outputFormat", type: '"iso" | "jalali"', defaultValue: '"iso"', description: "فرمت مقدار خروجی onChange." },
-      { name: "format", type: "(date, mode) => string", description: "فرمت‌دهی سفارشی متن روی trigger." },
+      { name: "outputFormat", type: '"iso" | "jalali"', defaultValue: '"iso"', description: "قالب مقدار خروجی onChange." },
+      { name: "format", type: "(date, mode) => string", description: "قالب‌بندی سفارشی متن روی دکمهٔ فیلد." },
     ],
   },
   {
@@ -259,37 +259,37 @@ const API_GROUPS: Array<{ title: string; rows: ApiRow[] }> = [
     rows: [
       { name: "label", type: "string", description: "برچسب بالای فیلد." },
       { name: "placeholder", type: "string", description: "متن جای‌خالی؛ پیش‌فرض بر اساس زبان." },
-      { name: "error", type: "string", description: "پیام خطا و اعمال استایل خطا." },
+      { name: "error", type: "string", description: "پیام خطا و اعمال ظاهر خطا." },
       { name: "disabled", type: "boolean", defaultValue: "false", description: "غیرفعال‌کردن فیلد." },
       { name: "readOnly", type: "boolean", defaultValue: "false", description: "جلوگیری از تغییر مقدار." },
       { name: "required", type: "boolean", defaultValue: "false", description: "علامت‌گذاری فیلد الزامی." },
-      { name: "inline", type: "boolean", defaultValue: "false", description: "نمایش تقویم بدون trigger و پاپ‌اور." },
+      { name: "inline", type: "boolean", defaultValue: "false", description: "نمایش گاه‌شمار بدون دکمهٔ فیلد و popover." },
       { name: "className", type: "string", description: "کلاس عنصر بیرونی." },
-      { name: "style", type: "CSSProperties", description: "استایل inline عنصر بیرونی." },
-      { name: "id", type: "string", description: "id دکمه trigger؛ در صورت نبود خودکار ساخته می‌شود." },
-      { name: "showAlternate", type: "boolean", defaultValue: "true", description: "نمایش معادل تاریخ در تقویم دیگر." },
+      { name: "style", type: "CSSProperties", description: "style به‌صورت inline روی عنصر بیرونی." },
+      { name: "id", type: "string", description: "id دکمهٔ فیلد؛ در صورت نبود خودکار ساخته می‌شود." },
+      { name: "showAlternate", type: "boolean", defaultValue: "true", description: "نمایش معادل تاریخ در گاه‌شمار دیگر." },
       { name: "showTodayButton", type: "boolean", defaultValue: "true", description: "نمایش میان‌بر «امروز»." },
       { name: "showClearButton", type: "boolean", defaultValue: "true", description: "نمایش دکمه پاک‌کردن." },
     ],
   },
   {
-    title: "پاپ‌اور",
+    title: "Popover",
     rows: [
-      { name: "open", type: "boolean", description: "وضعیت کنترل‌شده پاپ‌اور." },
-      { name: "defaultOpen", type: "boolean", defaultValue: "false", description: "وضعیت اولیه پاپ‌اور." },
+      { name: "open", type: "boolean", description: "وضعیت کنترل‌شدهٔ popover." },
+      { name: "defaultOpen", type: "boolean", defaultValue: "false", description: "وضعیت اولیهٔ popover." },
       { name: "onOpenChange", type: "(open) => void", description: "تغییر وضعیت باز/بسته." },
       { name: "onMonthChange", type: "(viewDate, mode) => void", description: "تغییر ماه نمایش‌داده‌شده." },
-      { name: "closeOnSelect", type: "boolean", defaultValue: "true", description: "بستن پاپ‌اور بعد از انتخاب روز." },
-      { name: "portal", type: "boolean", defaultValue: "true", description: "رندر پاپ‌اور در portal برای جلوگیری از بریدگی." },
+      { name: "closeOnSelect", type: "boolean", defaultValue: "true", description: "بستن popover بعد از انتخاب روز." },
+      { name: "portal", type: "boolean", defaultValue: "true", description: "رندر popover در portal برای جلوگیری از بریدگی." },
       { name: "placement", type: '"bottom-start" | "bottom-end" | "top-start" | "top-end"', defaultValue: '"bottom-start"', description: "جای‌گذاری ترجیحی؛ در صورت کمبود فضا flip می‌شود." },
-      { name: "zIndex", type: "number", defaultValue: "50", description: "z-index پاپ‌اور." },
-      { name: "dir", type: '"rtl" | "ltr" | "auto"', description: "جهت متن؛ پیش‌فرض بر اساس تقویم." },
+      { name: "zIndex", type: "number", defaultValue: "50", description: "z-index popover." },
+      { name: "dir", type: '"rtl" | "ltr" | "auto"', description: "جهت متن؛ پیش‌فرض بر اساس گاه‌شمار." },
     ],
   },
   {
     title: "دسترس‌پذیری",
     rows: [
-      { name: "aria-label", type: "string", description: "نام دسترس‌پذیر trigger." },
+      { name: "aria-label", type: "string", description: "نام دسترس‌پذیر دکمهٔ فیلد." },
       { name: "aria-labelledby", type: "string", description: "id برچسب بیرونی." },
       { name: "aria-describedby", type: "string", description: "id متن راهنمای بیرونی." },
     ],
@@ -344,7 +344,7 @@ export default function App() {
             </span>
             <span>
               nipersian-datepicker
-              <small>v0.1.0</small>
+              <small>v0.1.2</small>
             </span>
           </a>
 
@@ -376,11 +376,11 @@ export default function App() {
               <div>
                 <span className="hero-eyebrow">React · TypeScript · RTL-first</span>
                 <h1 className="hero-title">
-                  دیت‌پیکر <span>شمسی و میلادی</span> برای React
+                  انتخاب‌گر تاریخ <span>فارسی و میلادی</span> برای React
                 </h1>
                 <p className="hero-lead">
                   یک کامپوننت سبک، دسترس‌پذیر و بدون وابستگی به Tailwind. تاریخ‌ها را بدون
-                  دردسر timezone مدیریت کنید، بین تقویم شمسی و میلادی جابه‌جا شوید و
+                  دردسر منطقه زمانی مدیریت کنید، بین گاه‌شمار فارسی و میلادی جابه‌جا شوید و
                   ظاهر را فقط با CSS Variables بسازید.
                 </p>
 
@@ -414,7 +414,7 @@ export default function App() {
               <div className="hero-card">
                 <div className="hero-card-head">
                   <span>دموی زنده</span>
-                  <span className="hero-card-badge">بدون کانفیگ</span>
+                  <span className="hero-card-badge">بدون پیکربندی</span>
                 </div>
                 <PersianDatePicker
                   label="تاریخ"
@@ -433,24 +433,24 @@ export default function App() {
             <h2 className="ndp-sr-only">ویژگی‌ها</h2>
             <div className="feature-grid">
               <div className="feature">
-                <h3>دو تقویم، یک کامپوننت</h3>
-                <p>شمسی و میلادی با سوییچ یکپارچه و شروع هفته قابل تنظیم.</p>
+                <h3>دو گاه‌شمار، یک کامپوننت</h3>
+                <p>فارسی و میلادی با کلید جابه‌جایی یکپارچه و شروع هفتهٔ قابل تنظیم.</p>
               </div>
               <div className="feature">
                 <h3>بدون وابستگی به CSS</h3>
-                <p>استایل مستقل و تم‌دهی کامل با متغیرهای --ndp-*.</p>
+                <p>ظاهر مستقل و تم‌دهی کامل با متغیرهای --ndp-*.</p>
               </div>
               <div className="feature">
                 <h3>دسترس‌پذیر</h3>
-                <p>ناوبری کامل کیبورد، ARIA، Escape و مدیریت فوکوس.</p>
+                <p>ناوبری کامل کیبورد، ARIA، Escape و مدیریت تمرکز.</p>
               </div>
               <div className="feature">
-                <h3>SSR و timezone</h3>
+                <h3>SSR و منطقه زمانی</h3>
                 <p>بدون خطای hydration و بدون جابه‌جایی یک‌روزه تاریخ.</p>
               </div>
               <div className="feature">
-                <h3>پاپ‌اور در Portal</h3>
-                <p>بدون بریدگی در کانتینرهای دارای overflow و اسکرول داخلی.</p>
+                <h3>Popover در Portal</h3>
+                <p>بدون بریدگی در محفظه‌های دارای overflow و پیمایش داخلی.</p>
               </div>
               <div className="feature">
                 <h3>خروجی منعطف</h3>
@@ -480,7 +480,7 @@ export default function App() {
                 id="install"
                 eyebrow="شروع"
                 title="نصب و راه‌اندازی"
-                description="نیازمندی‌ها: React 18 یا جدیدتر. آیکون‌ها از iconsax-reactjs می‌آیند و داخل باندل قرار نمی‌گیرند."
+                description="نیازمندی‌ها: React 18 یا جدیدتر. نمادها از iconsax-reactjs می‌آیند و در بستهٔ نهایی قرار نمی‌گیرند."
               >
                 <div className="install-grid">
                   <div>
@@ -492,13 +492,13 @@ export default function App() {
                     <CodeBlock code={PEERS_CODE} label="bash" />
                   </div>
                   <div>
-                    <h3 className="mini-title">۳. استایل</h3>
+                    <h3 className="mini-title">۳. بارگذاری CSS</h3>
                     <CodeBlock code={STYLE_CODE} label="ts" />
                   </div>
                 </div>
 
                 <div className="note">
-                  <strong>Next.js App Router:</strong> استایل را در <code>app/layout.tsx</code>{" "}
+                  <strong>Next.js App Router:</strong> CSS را در <code>app/layout.tsx</code>{" "}
                   import کنید. پکیج دایرکتیو <code>"use client"</code> را دارد، اما کامپوننت را
                   داخل یک مرز کلاینتی رندر کنید.
                 </div>
@@ -539,7 +539,7 @@ export default function App() {
                     </details>
                   </ExampleCard>
 
-                  <ExampleCard title="حالت اینلاین" description={`onChange → ${inline ?? "null"}`}>
+                  <ExampleCard title="حالت inline" description={`onChange → ${inline ?? "null"}`}>
                     <div className="example-body example-body--inline">
                       <PersianDatePicker inline value={inline} onChange={setInline} />
                     </div>
@@ -589,7 +589,7 @@ export default function App() {
                     </details>
                   </ExampleCard>
 
-                  <ExampleCard title="تقویم کنترل‌شده" description={`mode → ${mode}`}>
+                  <ExampleCard title="گاه‌شمار کنترل‌شده" description={`mode → ${mode}`}>
                     <div className="example-body">
                       <PersianDatePicker
                         label="تاریخ"
@@ -605,7 +605,7 @@ export default function App() {
                     </details>
                   </ExampleCard>
 
-                  <ExampleCard title="تقویم فقط خورشیدی" description="mode → persian">
+                  <ExampleCard title="گاه‌شمار فقط فارسی" description="mode → persian">
                     <div className="example-body">
                       <PersianDatePicker
                         label="تاریخ تولد"
@@ -627,7 +627,7 @@ export default function App() {
                     </details>
                   </ExampleCard>
 
-                  <ExampleCard title="تقویم فقط میلادی" description="mode → gregorian">
+                  <ExampleCard title="گاه‌شمار فقط میلادی" description="mode → gregorian">
                     <div className="example-body">
                       <PersianDatePicker
                         label="Date"
@@ -649,7 +649,7 @@ export default function App() {
                     </details>
                   </ExampleCard>
 
-                  <ExampleCard title="تقویم دو حالت (شمسی/میلادی)" description="allowModeSwitch={true}">
+                  <ExampleCard title="گاه‌شمار دو حالت (فارسی/میلادی)" description="allowModeSwitch={true}">
                     <div className="example-body">
                       <PersianDatePicker
                         label="تاریخ"
@@ -704,7 +704,7 @@ export default function App() {
                 id="api"
                 eyebrow="مرجع"
                 title="Props"
-                description="تمام پراپ‌های عمومی کامپوننت. مقادیر تاریخ ورودی می‌توانند Date یا رشته YYYY-MM-DD باشند."
+                description="تمام props عمومی کامپوننت. مقادیر تاریخ ورودی می‌توانند Date یا رشته YYYY-MM-DD باشند."
               >
                 {API_GROUPS.map((group) => (
                   <div className="api-group" key={group.title}>
@@ -713,7 +713,7 @@ export default function App() {
                       <table className="api-table">
                         <thead>
                           <tr>
-                            <th>پراپ</th>
+                            <th>prop</th>
                             <th>نوع</th>
                             <th>پیش‌فرض</th>
                             <th>توضیح</th>
@@ -747,7 +747,7 @@ export default function App() {
                   <div>
                     <CodeBlock code={THEME_CODE} label="css" />
                     <div className="note">
-                      پاپ‌اور به‌صورت پیش‌فرض در portal رندر می‌شود؛ بنابراین متغیرها را
+                      popover به‌صورت پیش‌فرض در portal رندر می‌شود؛ بنابراین متغیرها را
                       سراسری روی <code>.ndp</code> تعریف کنید یا از <code>portal={"{false}"}</code>{" "}
                       استفاده کنید.
                     </div>
@@ -786,7 +786,7 @@ export default function App() {
 
                 <div className="split split--tight">
                   <div>
-                    <h3 className="mini-title">فرمت نمایش سفارشی</h3>
+                    <h3 className="mini-title">قالب نمایش سفارشی</h3>
                     <CodeBlock code={FORMAT_CODE} />
                   </div>
                   <div>
@@ -800,14 +800,14 @@ export default function App() {
                 id="accessibility"
                 eyebrow="A11y"
                 title="دسترس‌پذیری"
-                description="کامپوننت با کیبورد کامل کار می‌کند و برای screen readerها برچسب‌گذاری شده است."
+                description="کامپوننت با کیبورد کامل کار می‌کند و برای صفحه‌خوان‌ها برچسب‌گذاری شده است."
               >
                 <div className="a11y-grid">
                   <div className="a11y-card">
                     <h3>کیبورد</h3>
                     <ul>
                       <li>
-                        <kbd>←</kbd> / <kbd>→</kbd> روز قبل و بعد (جهت‌آگاه)
+                        <kbd>←</kbd> / <kbd>→</kbd> روز قبل و بعد (بر اساس جهت صفحه)
                       </li>
                       <li>
                         <kbd>↑</kbd> / <kbd>↓</kbd> هفته قبل و بعد
@@ -822,15 +822,15 @@ export default function App() {
                         <kbd>Enter</kbd> / <kbd>Space</kbd> انتخاب روز
                       </li>
                       <li>
-                        <kbd>Esc</kbd> بستن و بازگشت فوکوس
+                        <kbd>Esc</kbd> بستن و بازگشت تمرکز
                       </li>
                     </ul>
                   </div>
                   <div className="a11y-card">
                     <h3>ARIA</h3>
                     <ul>
-                      <li>trigger یک دکمه واقعی با aria-haspopup و aria-expanded</li>
-                      <li>پاپ‌اور یک dialog برچسب‌دار</li>
+                      <li>دکمهٔ فیلد یک دکمهٔ واقعی با aria-haspopup و aria-expanded</li>
+                      <li>popover یک dialog برچسب‌دار</li>
                       <li>هر روز aria-label کامل تاریخ دارد</li>
                       <li>روز انتخاب‌شده aria-pressed و امروز aria-current</li>
                       <li>احترام به prefers-reduced-motion</li>

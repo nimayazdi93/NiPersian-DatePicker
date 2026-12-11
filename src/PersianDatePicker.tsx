@@ -13,8 +13,8 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent as 
 import { createPortal } from "react-dom";
 import {
   ArrowDown2,
-  ArrowSquareLeft,
-  ArrowSquareRight,
+  ArrowLeft2,
+  ArrowRight2,
   Calendar,
   CloseCircle,
 } from "iconsax-reactjs";
@@ -154,6 +154,7 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const yearListRef = useRef<HTMLDivElement>(null);
   const pendingFocusRef = useRef(false);
+  const restoreFocusRef = useRef(false);
   const lastFocusSyncRef = useRef<number | null>(null);
 
   /* ------------------------------------------------------------------ */
@@ -162,11 +163,18 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
 
   const direction: "rtl" | "ltr" =
     dir === "rtl" || dir === "ltr" ? dir : defaultDirection(calendarMode);
-  // Persian labels use Persian digits in the Persian calendar; Gregorian
-  // dates (and every English UI) keep Latin digits, mirroring the original.
-  const digitLocale: Locale = locale === "fa" && calendarMode === "persian" ? "fa" : "en";
+  // The mode tabs must not mirror when the calendar direction flips, so their
+  // direction follows the explicit `dir` prop or the locale, never the mode.
+  const chromeDirection: "rtl" | "ltr" =
+    dir === "rtl" || dir === "ltr" ? dir : locale === "fa" ? "rtl" : "ltr";
+  // Gregorian content is Latin (months, weekdays, digits); localize the whole
+  // interface to English as well so the footer and ARIA labels never stay
+  // Persian while the calendar shows an English Gregorian month.
+  const uiLocale: Locale =
+    locale === "fa" && calendarMode === "gregorian" ? "en" : locale;
+  const digitLocale: Locale = uiLocale;
   const weekStartsOn = weekStartsOnProp ?? defaultWeekStart(calendarMode);
-  const t = useMemo(() => getLabels(locale, labelOverrides), [locale, labelOverrides]);
+  const t = useMemo(() => getLabels(uiLocale, labelOverrides), [uiLocale, labelOverrides]);
 
   const digits = useCallback(
     (input: string | number) => localizeDigits(input, digitLocale),
@@ -186,8 +194,8 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
   );
 
   const weekdayLabels = useMemo(
-    () => getWeekdayLabels(locale === "en" || calendarMode === "gregorian" ? "en" : "fa", weekStartsOn),
-    [locale, calendarMode, weekStartsOn],
+    () => getWeekdayLabels(uiLocale, weekStartsOn),
+    [uiLocale, weekStartsOn],
   );
 
   const yearRange = useMemo(
@@ -292,7 +300,10 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
       if (!isValueControlled) setUncontrolledValue(normalized);
       onChange?.(outputValue(normalized), normalized);
       setFocusedDate(normalized);
-      if (!inline && closeOnSelect) close();
+      if (!inline && closeOnSelect) {
+        restoreFocusRef.current = true;
+        close();
+      }
     },
     [
       readOnly,
@@ -448,6 +459,7 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
   // Reset transient UI and move focus into the grid when the popover opens.
   useEffect(() => {
     if (!isOpen || inline) return;
+    restoreFocusRef.current = false;
     setQuickJumpOpen(false);
     setFocusedDate(selectedDate ?? startOfDay(new Date()));
     pendingFocusRef.current = true;
@@ -467,7 +479,7 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
 
   // Move DOM focus to the roving day after keyboard navigation.
   useEffect(() => {
-    if (!isOpen || inline || isQuickJumpOpen || !pendingFocusRef.current) return;
+    if (!isOpen || isQuickJumpOpen || !pendingFocusRef.current) return;
     const target = focusedDate;
     if (!target) return;
     const iso = formatIso(target);
@@ -479,7 +491,7 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
       element.focus({ preventScroll: true });
     }
     pendingFocusRef.current = false;
-  }, [isOpen, inline, isMounted, isQuickJumpOpen, focusedDate, viewDate, calendarMode]);
+  }, [isOpen, isMounted, isQuickJumpOpen, focusedDate, viewDate, calendarMode]);
 
   // Outside click.
   useEffect(() => {
@@ -506,6 +518,14 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [inline, isOpen, close]);
+
+  // Return focus to the trigger when choosing a day closes the popover, so
+  // keyboard selection never drops focus onto <body>.
+  useEffect(() => {
+    if (inline || isOpen || !restoreFocusRef.current) return;
+    restoreFocusRef.current = false;
+    triggerRef.current?.focus({ preventScroll: true });
+  }, [inline, isOpen]);
 
   // Scroll the selected year into view inside the quick-jump panel.
   useEffect(() => {
@@ -597,8 +617,8 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
   /* Rendering helpers                                                   */
   /* ------------------------------------------------------------------ */
 
-  const prevIcon = direction === "rtl" ? <ArrowSquareRight size={20} /> : <ArrowSquareLeft size={20} />;
-  const nextIcon = direction === "rtl" ? <ArrowSquareLeft size={20} /> : <ArrowSquareRight size={20} />;
+  const prevIcon = direction === "rtl" ? <ArrowRight2 size={20} /> : <ArrowLeft2 size={20} />;
+  const nextIcon = direction === "rtl" ? <ArrowLeft2 size={20} /> : <ArrowRight2 size={20} />;
 
   const formatDayLabel = (date: Date, dayNumber: number) => {
     if (calendarMode === "gregorian") {
@@ -638,14 +658,14 @@ export function PersianDatePicker(props: PersianDatePickerProps) {
         portal && !inline && "ndp-panel--portal",
       )}
       dir={direction}
-      lang={locale}
+      lang={uiLocale}
       role={inline ? "group" : "dialog"}
       aria-label={inline ? (ariaLabel ?? t.calendarDialog) : t.calendarDialog}
       aria-modal={inline ? undefined : false}
       style={panelStyle}
     >
       {allowModeSwitch && (
-        <div className="ndp-modes">
+        <div className="ndp-modes" dir={chromeDirection}>
           <button
             type="button"
             className={cn("ndp-mode", calendarMode === "persian" && "ndp-mode--active")}
